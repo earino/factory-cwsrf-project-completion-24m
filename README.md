@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-317125b9d7c3a2f1**
+
+[Dataset website](https://earino.github.io/factory-cwsrf-project-completion-24m/versions/v-317125b9d7c3a2f1/) · [GitHub release](https://github.com/earino/factory-cwsrf-project-completion-24m/releases/tag/v-317125b9d7c3a2f1) · [Hugging Face](https://huggingface.co/datasets/earino/factory-cwsrf-project-completion-24m/tree/v-317125b9d7c3a2f1) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 0f83c96c907ffe8bf185db691ec210a8407cb680c89fc61fd8c4d8c581196c9c
+<!-- /dataset-factory:links -->
+
 # Will a Clean Water State Revolving Fund project be completed within 24 months of its initial assistance agreement?
 
 Will a CWSRF-funded clean-water infrastructure project reach project completion within 24 months of its initial assistance agreement?

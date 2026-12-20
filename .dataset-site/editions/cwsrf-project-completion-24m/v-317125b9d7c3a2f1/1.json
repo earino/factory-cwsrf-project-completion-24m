@@ -1,0 +1,313 @@
+{
+  "artifact_version": "0f83c96c907ffe8bf185db691ec210a8407cb680c89fc61fd8c4d8c581196c9c",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 796,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "0e37f21e6f0969403407f12f7941198071859f18254f3c562687bf6c4cf546bc"
+    },
+    "LICENSE.md": {
+      "bytes": 1256,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "6df2213da9faaec9b56e6f2702733509e36099a2ee63648fce415d45c8c43b20"
+    },
+    "README.md": {
+      "bytes": 5159,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/README.md",
+      "hf_path": "README.md",
+      "sha256": "c35a98316a25c8e13d10643b80be013e2b0c5cd30080366168391afa3b6a8aac"
+    },
+    "SOURCES.json": {
+      "bytes": 2542,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "2f9f405e8de6825a40945263f128a9c55dbe80b078198174b6c17b75a55c8e5a"
+    },
+    "evaluation.json": {
+      "bytes": 1833,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "590fd4a066ebf60f0adb163fc3563608501884598a3bdb6861a548ee6c1faac7"
+    },
+    "extract__meta.json": {
+      "bytes": 1751,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "a5671037309a0ee42bb68a3e7a500d29ea90b414ca358987ced2e7b2fb001331"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 308581,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "0c52c3e20549b60b0b43e2faf6425620bcc9b93bf190713b40cbbeea66882559"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 295312,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "02921aa703e049144e2258c851d63abbb3f922ba792269e5ffb8f24d8a84d5b9"
+    },
+    "extract__public__train.csv": {
+      "bytes": 301344,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "cc0d0a3c596a0532ecc1cc7892c1053f77262cfff88e7317a4474bb8d0b8bc50"
+    },
+    "extract__quality.json": {
+      "bytes": 37035,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "183fab3ac7fcfa8ca44387711dd9500b73a046f17aa7837a66ef0624cd2c97f9"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 30334,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "31e70a9402eb6757d354bf379cad5efda3a7892044ce3b930080307acf20faa1"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 22919,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "e4de248b354a1b9717be2ee4a6f40cd778b1aef7a1ec21267934c18c05abe0e2"
+    },
+    "reproduction__construction.json": {
+      "bytes": 25492,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "7eba34191ab1c1b48f5105e3d4a9fb2ba1d9c184e3446e3472710dbd5bd7e764"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "308c2c10179775021340b449ae16702f96a833d98c5be9dcb21b35c65b01a69b"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 18755,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "f1a294ad2f1bc9435a57f6765ec671e3f2a0857c1df0a6e0bc7012745562076a"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 6405,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 9314,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "41e8b9135bec8538e75ceabacea1a9a8a5e4746e637cd66b30d197fe64323df4"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 310025,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "cd0a615e1d740fe9e6a4e74ff523dc43ce0bfc2b38ce1f0779a53179594513bc"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/download/v-317125b9d7c3a2f1/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.7128486180601749,
+      "Validation calendar_identity brier": 0.2501503845502198,
+      "Validation full_model auc": 0.8352156057494867,
+      "Validation full_model brier": 0.16858117644390513,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.2491234443193623
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "cwsrf-project-completion-24m",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "U.S. Environmental Protection Agency (EPA), Office of Water",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-cwsrf-project-completion-24m",
+  "hf_repository": "earino/factory-cwsrf-project-completion-24m",
+  "licenses": {
+    "attribution": "No specific credit required; source: U.S. Environmental Protection Agency, Clean Water State Revolving Fund (CWSRF) Public Portal Projects.",
+    "citation": "U.S. Environmental Protection Agency, Clean Water State Revolving Fund (CWSRF) Public Portal Projects, ArcGIS feature service, https://www.arcgis.com/home/item.html?id=f67f6b72065b452f891f88934dc5cfd9 (accessed 2026-12-12).",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "Public domain (U.S. Government work, 17 U.S.C. § 105); EPA Standard Open Data License"
+  },
+  "limitations": [
+    "The map layer includes only projects with usable latitude/longitude; nonpoint-source projects are explicitly underrepresented, so this is a location-available subset of the full CWSRF assistance-agreement report.",
+    "P_END is state-reported and may be missing, planned or revised; 94 rows in the window have P_END earlier than INIT_AGREE_DATE and are excluded as inconsistent. Missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+    "The extract covers projects active July 1, 2020 through June 30, 2025; it is not a random sample of all CWSRF agreements and excludes projects that started and ended before July 2020.",
+    "Some agreements fund multiple projects or are amendments; the dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+    "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects (a sample row shows 9,584,002); treat it as a coarse scale variable.",
+    "The 24-month horizon is a fixed policy choice, not a causal estimand; results may differ at 36 or 48 months.",
+    "Current-vintage retrospective extract (data last edited 2026); it does not prove what fields were operationally available at each historical decision date.",
+    "Data are state-reported to EPA; EPA's public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used, with no third-party narrative or creative content. Territorial scope is the U.S. states and Puerto Rico present in the layer.",
+    "The ArcGIS layer includes only projects with usable latitude and longitude; projects without coordinates are absent, so this is a location-available subset, not the full CWSRF assistance-agreement report.",
+    "P_END is state-reported and may be missing, planned or revised; 94 rows in the documented window have P_END earlier than INIT_AGREE_DATE and are excluded; missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+    "The extract covers projects active 2020-07-01 through 2025-06-30 and is a current-vintage snapshot; no full-row historical availability ledger exists, so training_label_timing is unverified.",
+    "Some agreements fund multiple projects or are amendments; dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+    "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects; treat it as a coarse scale variable.",
+    "No publisher publication lag or reporting period was observed for this administrative extract; timing period and lag are null and observations are empty, which is not a zero-day publication claim.",
+    "Data are state-reported to EPA; EPA public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will a CWSRF-funded clean-water infrastructure project reach project completion within 24 months of its initial assistance agreement?",
+      "Population: CWSRF project rows in EPA's public-portal ArcGIS map layer, which includes only projects with usable latitude and longitude, with INIT_AGREE_DATE from 2020-07-01 through 2023-06-30; ASSISTANCE_TYPE in {Loan, Grant, Loan and Grant}; CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No; non-null STATE_NAME; INIT_AGREE_AMT greater than zero; non-null P_NEED_CAT; exclude rows whose P_END is earlier than INIT_AGREE_DATE; deduplicate to one row per EPA_TRACKING_NO, keeping the lowest OBJECTID.",
+      "Target: 1 if Project Completion Date (P_END) is present, is on or after INIT_AGREE_DATE, and is on or before INIT_AGREE_DATE plus 24 calendar months; 0 otherwise (including missing P_END and later completion).",
+      "Prediction time: Initial Agreement Date (INIT_AGREE_DATE), at loan signing and before the project start notice to proceed; all model features are agreement-time fields.",
+      "Splits: Fixed chronological boundaries by INIT_AGREE_DATE: train = 2020-07-01 to 2021-06-30 (FY2021); eval = 2021-07-01 to 2022-06-30 (FY2022); holdout = 2022-07-01 to 2023-06-30 (FY2023). No random shuffling and no rows from a later cohort in an earlier split. No embargo is required for features because all features are agreement-time; the 24-month outcome for every cohort is fully observed by the 2025-06-30 extract cutoff.",
+      "Outcome horizon: 24 calendar months after INIT_AGREE_DATE (for example, an agreement dated 2021-05-01 is positive only if P_END is on or before 2023-05-01).",
+      "Inputs: init_agree_date: Initial agreement date; defines the decision instant, cohort key and start of the 24-month outcome window.; init_agree_amt: Initial assistance amount in dollars.; p_need_cat: Project needs category and associated dollar amount as published free text.; proj_pop: Estimated population served by the project.; state_name: State SRF program and state where the project is located.; region_name: EPA region.; assistance_type: Loan, grant, or loan-and-grant structure.; interest_rate: Annual interest rate charged for the assistance agreement.; repayment_period: Repayment period in years.; hardship: Whether the borrower is a state-defined hardship or disadvantaged community.; add_sub: Whether the agreement includes additional subsidy such as principal forgiveness, grant or negative interest.; total_proj_gpr: Green Project Reserve amount in the agreement.; complianceobjective: Clean Water Act compliance objective: maintain compliance, achieve compliance, or not applicable.; affectedwaterbodystatus: 303(d)-listed or state groundwater-list designation of the affected waterbody.; protect_wateruse: Designated surface-water uses the project protects.; restore_wateruse: Designated surface-water uses the project restores.; npdes_permitnumber: Most relevant NPDES discharge permit number applicable to the project.; county: County where the project is located.; huc12: HUC12 subwatershed where the project is located.; non_srf_cofunding: State, local and federal non-SRF co-funding amounts, summed only when all three components are reported."
+    ],
+    "title": "Cwsrf Project Completion 24M"
+  },
+  "publication_commits": {
+    "github": "cbbc750bd7426f6b4a833106671ae449ac2e890f",
+    "huggingface": "72d1b35bac890b8a0230275f05af997cbdd9fa6e"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "790e2adcc97e505a44aa6dfdcb1be1ca2d2b7eaab0c909b199ddb1973f2b61c0",
+  "release_date": "2026-12-20",
+  "release_schema": "factory-1",
+  "release_tag": "v-317125b9d7c3a2f1",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "U.S. Environmental Protection Agency (EPA), Office of Water",
+    "url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page"
+  },
+  "splits": {
+    "eval": {
+      "rows": 913
+    },
+    "holdout": {
+      "rows": 948
+    },
+    "train": {
+      "rows": 982
+    }
+  },
+  "summary": "Will a CWSRF-funded clean-water infrastructure project reach project completion within 24 months of its initial assistance agreement?",
+  "task_type": "binary-classification",
+  "title": "Cwsrf Project Completion 24M",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-cwsrf-project-completion-24m",
+    "github_release": "https://github.com/earino/factory-cwsrf-project-completion-24m/releases/tag/v-317125b9d7c3a2f1",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-cwsrf-project-completion-24m",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-cwsrf-project-completion-24m/tree/v-317125b9d7c3a2f1",
+    "version": "https://earino.github.io/factory-cwsrf-project-completion-24m/versions/v-317125b9d7c3a2f1/",
+    "website": "https://earino.github.io/factory-cwsrf-project-completion-24m/"
+  }
+}
