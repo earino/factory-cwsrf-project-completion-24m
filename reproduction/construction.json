@@ -1,0 +1,432 @@
+{
+  "construction_notes": "The previous build completed row construction and failed only the qualification gate check leakage.high_cardinality_declared. The gate measured county, huc12, interest_rate, npdes_permitnumber, p_need_cat and protect_wateruse as high-cardinality but they were not declared. I corrected quality.high_cardinality_columns to include those six fields alongside epa_tracking_no and init_agree_date. The build code, target, population, feature list, carry columns and fixed split windows are unchanged. No source semantics changed: these fields remain agreement-time attributes and p_need_cat and protect_wateruse remain free text while county, huc12 and npdes_permitnumber are location or permit identifiers; interest_rate is a signed financial term with many distinct values. No new publisher evidence was added; feature availability statuses remain assumed because no full-row historical availability ledger was observed. This repair is metadata completeness only and does not use holdout outcomes or scores.",
+  "quality": {
+    "carry_columns": [],
+    "contract": {
+      "limitations": [
+        "The ArcGIS layer includes only projects with usable latitude and longitude; projects without coordinates are absent, so this is a location-available subset, not the full CWSRF assistance-agreement report.",
+        "P_END is state-reported and may be missing, planned or revised; 94 rows in the documented window have P_END earlier than INIT_AGREE_DATE and are excluded; missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+        "The extract covers projects active 2020-07-01 through 2025-06-30 and is a current-vintage snapshot; no full-row historical availability ledger exists, so training_label_timing is unverified.",
+        "The 24-month horizon is a fixed policy choice, not a causal estimand; results may differ at 36 or 48 months.",
+        "Some agreements fund multiple projects or are amendments; dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+        "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects; treat it as a coarse scale variable.",
+        "No publisher publication lag or reporting period was observed for this administrative extract; timing period and lag are null and observations are empty, which is not a zero-day publication claim.",
+        "Data are state-reported to EPA; EPA public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used."
+      ]
+    },
+    "evaluation_contract": {
+      "access": "isolated_rows",
+      "cross_row_audit": {
+        "auxiliary_files_review": "Only the three declared CSV splits; no auxiliary evaluation files or fixture answers are shipped.",
+        "probes": [],
+        "rationale": "Rows are scored independently; public eval and private holdout use fixed chronological windows and no holdout labels are used for feature, threshold or split selection."
+      },
+      "feature_evidence": {
+        "add_sub": {
+          "availability": "Additional subsidy indicator; set at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "affectedwaterbodystatus": {
+          "availability": "303(d) or groundwater-list status of the affected waterbody; stated at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "assistance_type": {
+          "availability": "Loan, grant, or loan-and-grant structure; set at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "complianceobjective": {
+          "availability": "Clean Water Act compliance objective; stated at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "county": {
+          "availability": "County location; known at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "epa_tracking_no": {
+          "availability": "Present on every included agreement in the current extract; used only as a stable row identifier, not as a model feature.",
+          "source": "https://www.arcgis.com/home/item.html?id=f67f6b72065b452f891f88934dc5cfd9",
+          "status": "assumed"
+        },
+        "hardship": {
+          "availability": "State-defined hardship or disadvantaged-community indicator; set at signing; state-specific meaning.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "huc12": {
+          "availability": "HUC12 subwatershed; known at signing; sparse.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "init_agree_amt": {
+          "availability": "Initial assistance amount set at signing; current snapshot only.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "init_agree_date": {
+          "availability": "Initial Agreement Date is the agreement-time decision instant and cohort key; the current snapshot does not prove historical operational availability.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "interest_rate": {
+          "availability": "Annual interest rate; set at signing; missing for grants or unreported.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "non_srf_cofunding": {
+          "availability": "Sum of state, local and federal non-SRF co-funding when all three components are reported; null if any component is missing; set at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "npdes_permitnumber": {
+          "availability": "Most relevant NPDES permit number; known at signing; sparse.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "p_need_cat": {
+          "availability": "Stated in the agreement at signing; free text with category and amount; current snapshot only.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "proj_pop": {
+          "availability": "Estimated at signing; coarse and sometimes implausible; current snapshot only.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "protect_wateruse": {
+          "availability": "Designated surface-water uses protected; stated at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "region_name": {
+          "availability": "EPA region; fixed at signing; current snapshot only.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "repayment_period": {
+          "availability": "Repayment period in years; set at signing; missing for grants or unreported.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "restore_wateruse": {
+          "availability": "Designated surface-water uses restored; stated at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "state_name": {
+          "availability": "State where the project is located; set at signing; current snapshot only.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        },
+        "total_proj_gpr": {
+          "availability": "Green Project Reserve amount; set at signing.",
+          "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "status": "assumed"
+        }
+      },
+      "limitations": [
+        "The ArcGIS layer includes only projects with usable latitude and longitude; projects without coordinates are absent, so this is a location-available subset, not the full CWSRF assistance-agreement report.",
+        "P_END is state-reported and may be missing, planned or revised; 94 rows in the documented window have P_END earlier than INIT_AGREE_DATE and are excluded; missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+        "The extract covers projects active 2020-07-01 through 2025-06-30 and is a current-vintage snapshot; no full-row historical availability ledger exists, so training_label_timing is unverified.",
+        "The 24-month horizon is a fixed policy choice, not a causal estimand; results may differ at 36 or 48 months.",
+        "Some agreements fund multiple projects or are amendments; dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+        "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects; treat it as a coarse scale variable.",
+        "No publisher publication lag or reporting period was observed for this administrative extract; timing period and lag are null and observations are empty, which is not a zero-day publication claim.",
+        "Data are state-reported to EPA; EPA public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used."
+      ],
+      "selection": {
+        "evidence": "All model features are agreement-time fields documented as set at signing; INIT_AGREE_DATE defines the decision time and the fixed 24-month outcome horizon. No holdout rows were used to select features, thresholds or splits.",
+        "kind": "prediction_time"
+      },
+      "training_label_timing": "unverified",
+      "use": "retrospective_research",
+      "vintage": {
+        "evidence": "The ArcGIS item states the extract covers projects active 2020-07-01 through 2025-06-30 and the layer is a current snapshot downloaded for this build; no historical vintages are available to prove field availability at each 2021-2023 signing date.",
+        "kind": "current_snapshot"
+      }
+    },
+    "event_key_column": "init_agree_date",
+    "external_threshold": {
+      "source": "Fixed 24-calendar-month policy horizon from the frozen task; not learned from scores or holdout",
+      "unit": "months",
+      "value": 24
+    },
+    "features": [
+      "init_agree_amt",
+      "p_need_cat",
+      "proj_pop",
+      "state_name",
+      "region_name",
+      "assistance_type",
+      "interest_rate",
+      "repayment_period",
+      "hardship",
+      "add_sub",
+      "total_proj_gpr",
+      "complianceobjective",
+      "affectedwaterbodystatus",
+      "protect_wateruse",
+      "restore_wateruse",
+      "npdes_permitnumber",
+      "county",
+      "huc12",
+      "non_srf_cofunding"
+    ],
+    "features_documented_at": "prediction_time",
+    "high_cardinality_columns": [
+      "epa_tracking_no",
+      "init_agree_date",
+      "county",
+      "huc12",
+      "interest_rate",
+      "npdes_permitnumber",
+      "p_need_cat",
+      "protect_wateruse"
+    ],
+    "id_columns": [
+      "epa_tracking_no"
+    ],
+    "label_source_columns": [
+      "INIT_AGREE_DATE",
+      "P_END"
+    ],
+    "measurements": [
+      {
+        "column": "init_agree_amt",
+        "frame": "Initial assistance agreement amount as published in the feature service",
+        "unit": "US dollars"
+      },
+      {
+        "column": "proj_pop",
+        "frame": "Estimated population served",
+        "unit": "persons"
+      },
+      {
+        "column": "interest_rate",
+        "frame": "Annual interest rate on the assistance agreement",
+        "unit": "percent per year"
+      },
+      {
+        "column": "repayment_period",
+        "frame": "Assistance repayment term",
+        "unit": "years"
+      },
+      {
+        "column": "total_proj_gpr",
+        "frame": "Green Project Reserve amount",
+        "unit": "US dollars"
+      },
+      {
+        "column": "non_srf_cofunding",
+        "frame": "Sum of state, local and federal non-SRF co-funding when all three components are reported",
+        "unit": "US dollars"
+      }
+    ],
+    "name": "cwsrf-project-completion-24m",
+    "positive_label": 1,
+    "post_hoc_columns": [
+      "P_END",
+      "P_START"
+    ],
+    "selection": {
+      "evidence": "All model features are agreement-time fields documented as set at signing; INIT_AGREE_DATE defines the decision time and the fixed 24-month outcome horizon. No holdout rows were used to select features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "split_windows": {
+      "eval": {
+        "end": "2022-07-01T00:00:00.000",
+        "start": "2021-07-01T00:00:00.000"
+      },
+      "holdout": {
+        "end": "2023-07-01T00:00:00.000",
+        "start": "2022-07-01T00:00:00.000"
+      },
+      "train": {
+        "end": "2021-07-01T00:00:00.000",
+        "start": "2020-07-01T00:00:00.000"
+      }
+    },
+    "splits": {
+      "eval": "public/eval.csv",
+      "holdout": "private/holdout.csv",
+      "train": "public/train.csv"
+    },
+    "target": "completed_24m",
+    "task": {
+      "features": [
+        {
+          "availability": "Known at signing; this is the decision timestamp. Shipped as the time column, not as a model feature.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Initial agreement date; defines the decision instant, cohort key and start of the 24-month outcome window.",
+          "name": "init_agree_date"
+        },
+        {
+          "availability": "Set at signing; missing values remain empty.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Initial assistance amount in dollars.",
+          "name": "init_agree_amt"
+        },
+        {
+          "availability": "Stated in the agreement at signing; long and sparse; missing values remain empty.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Project needs category and associated dollar amount as published free text.",
+          "name": "p_need_cat"
+        },
+        {
+          "availability": "Estimated at signing; can be coarse or implausible for nonpoint/habitat projects; missing values remain empty.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Estimated population served by the project.",
+          "name": "proj_pop"
+        },
+        {
+          "availability": "Fixed at signing; also used as an identity reference.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "State SRF program and state where the project is located.",
+          "name": "state_name"
+        },
+        {
+          "availability": "Fixed at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "EPA region.",
+          "name": "region_name"
+        },
+        {
+          "availability": "Set at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Loan, grant, or loan-and-grant structure.",
+          "name": "assistance_type"
+        },
+        {
+          "availability": "Set at signing; missing for grants or unreported.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Annual interest rate charged for the assistance agreement.",
+          "name": "interest_rate"
+        },
+        {
+          "availability": "Set at signing; missing for grants or unreported.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Repayment period in years.",
+          "name": "repayment_period"
+        },
+        {
+          "availability": "Determined at signing; state-specific meaning.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Whether the borrower is a state-defined hardship or disadvantaged community.",
+          "name": "hardship"
+        },
+        {
+          "availability": "Set at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Whether the agreement includes additional subsidy such as principal forgiveness, grant or negative interest.",
+          "name": "add_sub"
+        },
+        {
+          "availability": "Set at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Green Project Reserve amount in the agreement.",
+          "name": "total_proj_gpr"
+        },
+        {
+          "availability": "Stated at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Clean Water Act compliance objective: maintain compliance, achieve compliance, or not applicable.",
+          "name": "complianceobjective"
+        },
+        {
+          "availability": "Stated at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "303(d)-listed or state groundwater-list designation of the affected waterbody.",
+          "name": "affectedwaterbodystatus"
+        },
+        {
+          "availability": "Stated at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Designated surface-water uses the project protects.",
+          "name": "protect_wateruse"
+        },
+        {
+          "availability": "Stated at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Designated surface-water uses the project restores.",
+          "name": "restore_wateruse"
+        },
+        {
+          "availability": "Known at signing; sparse.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "Most relevant NPDES discharge permit number applicable to the project.",
+          "name": "npdes_permitnumber"
+        },
+        {
+          "availability": "Known at signing.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "County where the project is located.",
+          "name": "county"
+        },
+        {
+          "availability": "Known at signing; sparse.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "HUC12 subwatershed where the project is located.",
+          "name": "huc12"
+        },
+        {
+          "availability": "Known at signing; null when any component is missing, so missing is not treated as zero.",
+          "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+          "meaning": "State, local and federal non-SRF co-funding amounts, summed only when all three components are reported.",
+          "name": "non_srf_cofunding"
+        }
+      ],
+      "population": "CWSRF project rows in EPA's public-portal ArcGIS map layer, which includes only projects with usable latitude and longitude, with INIT_AGREE_DATE from 2020-07-01 through 2023-06-30; ASSISTANCE_TYPE in {Loan, Grant, Loan and Grant}; CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No; non-null STATE_NAME; INIT_AGREE_AMT greater than zero; non-null P_NEED_CAT; exclude rows whose P_END is earlier than INIT_AGREE_DATE; deduplicate to one row per EPA_TRACKING_NO, keeping the lowest OBJECTID.",
+      "prediction_time": "Initial Agreement Date (INIT_AGREE_DATE), at loan signing and before the project start notice to proceed; all model features are agreement-time fields.",
+      "question": "Will a CWSRF-funded clean-water infrastructure project reach project completion within 24 months of its initial assistance agreement?",
+      "simple_references": "Majority-class rate (about 50%); state fixed effects; FY cohort fixed effects; log initial agreement amount; population-served bucket. Persistence is not applicable because each agreement appears once; calendar/identity controls are state and FY cohort.",
+      "usefulness": "The target is not a stored field: it compares the state-reported completion date with the agreement date under a fixed 24-month rule. Agreement-time attributes describe project type, scale, financing terms, subsidy and environmental driver, so a model can triage delivery risk at loan closing. State and cohort baselines are non-trivial because completion rates and reporting practices vary. This is retrospective research on a current-vintage extract, not a historical forecasting claim."
+    },
+    "time_column": "init_agree_date",
+    "timing": {
+      "features": {
+        "lag_days": null,
+        "period": null,
+        "published_days_after_period_end": null,
+        "source_kind": "administrative_record"
+      },
+      "observations": [],
+      "prediction_instant": {
+        "citation": "INIT_AGREE_DATE is the initial date of the assistance agreement per the EPA CWSRF data dictionary.",
+        "days_after_period_end": null,
+        "kind": "event_time",
+        "period": null
+      },
+      "row_selection": {
+        "fields": [
+          "INIT_AGREE_DATE",
+          "ASSISTANCE_TYPE",
+          "CONDUIT_FINANCE",
+          "PROGRAMMATIC_FINANCE",
+          "IS_LINKED",
+          "STATE_NAME",
+          "INIT_AGREE_AMT",
+          "P_NEED_CAT",
+          "P_END"
+        ],
+        "latest_period_used": null,
+        "rule": "Include rows with INIT_AGREE_DATE in the half-open interval from 2020-07-01 through 2023-07-01; ASSISTANCE_TYPE in Loan, Grant, Loan and Grant; CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No; non-null STATE_NAME and P_NEED_CAT; INIT_AGREE_AMT greater than zero; exclude rows whose P_END is earlier than INIT_AGREE_DATE; deduplicate by EPA_TRACKING_NO keeping the lowest OBJECTID. The label conditions on P_END only after selection: 1 when P_END is non-null and within 24 calendar months of INIT_AGREE_DATE, otherwise 0."
+      }
+    },
+    "vintage": {
+      "evidence": "The ArcGIS item states the extract covers projects active 2020-07-01 through 2025-06-30 and the layer is a current snapshot downloaded for this build; no historical vintages are available to prove field availability at each 2021-2023 signing date.",
+      "kind": "current_snapshot"
+    }
+  },
+  "references": {
+    "entity_columns": [
+      "state_name"
+    ],
+    "persistence_column": null,
+    "persistence_direction": 1
+  },
+  "source_access_recipe": "Query the FeatureServer layer 0 with where=INIT_AGREE_DATE >= DATE '2020-07-01' AND INIT_AGREE_DATE < DATE '2023-07-01'; outFields=OBJECTID,EPA_TRACKING_NO,STATE_NAME,REGION_NAME,INIT_AGREE_DATE,P_END,P_NEED_CAT,PROJ_POP,INIT_AGREE_AMT,ASSISTANCE_TYPE,INTEREST_RATE,REPAYMENT_PERIOD,HARDSHIP,ADD_SUB,TOTAL_PROJ_GPR,COMPLIANCEOBJECTIVE,AFFECTEDWATERBODYSTATUS,PROTECT_WATERUSE,RESTORE_WATERUSE,NPDES_PERMITNUMBER,COUNTY,HUC12,CONDUIT_FINANCE,PROGRAMMATIC_FINANCE,IS_LINKED,STATEAMT,LOCALAMT,FEDERALAMT; returnGeometry=false; f=json; orderByFields=OBJECTID; resultRecordCount=2000; paginate with resultOffset until fewer than 2000 features return. Parse features[].attributes, convert epoch-ms date fields (INIT_AGREE_DATE, P_END) to UTC dates, apply the eligibility filters, deduplicate by EPA_TRACKING_NO keeping the lowest OBJECTID, and build the label. OBJECTID is requested only for deterministic deduplication and is not shipped. Do not use P_START, AGREEMENT_DATE, AGREE_AMT, AGREE_TYPE, or any latest-action fields as features."
+}

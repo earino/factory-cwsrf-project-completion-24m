@@ -1,0 +1,30 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://edg.epa.gov/EPA_Data_License.htm",
+    "bytes": 10968,
+    "sha256": "deff40a15da6593a56f4c3bf4a975b1430c809635d382da95cb9dbd3da4ef052",
+    "retrieved_at_unix": 1797749632.1949015,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+    "bytes": 86174,
+    "sha256": "3dd9b18182189f14e8966959a78e6455e748cdf216bffac5d104b66980a68092",
+    "retrieved_at_unix": 1797749634.1199882,
+    "transport_attempts": 1
+  },
+  "cwsrf_page_000000.json": {
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/CWSRF_Projects_County_and_PR_Centroids/FeatureServer/0/query?where=INIT_AGREE_DATE+%3E%3D+DATE+%272020-07-01%27+AND+INIT_AGREE_DATE+%3C+DATE+%272023-07-01%27&outFields=OBJECTID%2CEPA_TRACKING_NO%2CSTATE_NAME%2CREGION_NAME%2CINIT_AGREE_DATE%2CP_END%2CP_NEED_CAT%2CPROJ_POP%2CINIT_AGREE_AMT%2CASSISTANCE_TYPE%2CINTEREST_RATE%2CREPAYMENT_PERIOD%2CHARDSHIP%2CADD_SUB%2CTOTAL_PROJ_GPR%2CCOMPLIANCEOBJECTIVE%2CAFFECTEDWATERBODYSTATUS%2CPROTECT_WATERUSE%2CRESTORE_WATERUSE%2CNPDES_PERMITNUMBER%2CCOUNTY%2CHUC12%2CCONDUIT_FINANCE%2CPROGRAMMATIC_FINANCE%2CIS_LINKED%2CSTATEAMT%2CLOCALAMT%2CFEDERALAMT&returnGeometry=false&f=json&orderByFields=OBJECTID&resultRecordCount=2000&resultOffset=0",
+    "bytes": 1640999,
+    "sha256": "a456801f033c5b6b6155e5a45e414af5b4a22b094669d480d07213bb63d1ac18",
+    "retrieved_at_unix": 1797749636.3448944,
+    "transport_attempts": 1
+  },
+  "cwsrf_page_002000.json": {
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/CWSRF_Projects_County_and_PR_Centroids/FeatureServer/0/query?where=INIT_AGREE_DATE+%3E%3D+DATE+%272020-07-01%27+AND+INIT_AGREE_DATE+%3C+DATE+%272023-07-01%27&outFields=OBJECTID%2CEPA_TRACKING_NO%2CSTATE_NAME%2CREGION_NAME%2CINIT_AGREE_DATE%2CP_END%2CP_NEED_CAT%2CPROJ_POP%2CINIT_AGREE_AMT%2CASSISTANCE_TYPE%2CINTEREST_RATE%2CREPAYMENT_PERIOD%2CHARDSHIP%2CADD_SUB%2CTOTAL_PROJ_GPR%2CCOMPLIANCEOBJECTIVE%2CAFFECTEDWATERBODYSTATUS%2CPROTECT_WATERUSE%2CRESTORE_WATERUSE%2CNPDES_PERMITNUMBER%2CCOUNTY%2CHUC12%2CCONDUIT_FINANCE%2CPROGRAMMATIC_FINANCE%2CIS_LINKED%2CSTATEAMT%2CLOCALAMT%2CFEDERALAMT&returnGeometry=false&f=json&orderByFields=OBJECTID&resultRecordCount=2000&resultOffset=2000",
+    "bytes": 1239892,
+    "sha256": "9b6376c6109561f45281c7b834c906d5fbea7ea9d6731f595202763bead63e2f",
+    "retrieved_at_unix": 1797749637.4915535,
+    "transport_attempts": 1
+  }
+}

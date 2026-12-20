@@ -1,0 +1,874 @@
+{
+  "carry_columns": [],
+  "contract": {
+    "limitations": [
+      "The ArcGIS layer includes only projects with usable latitude and longitude; projects without coordinates are absent, so this is a location-available subset, not the full CWSRF assistance-agreement report.",
+      "P_END is state-reported and may be missing, planned or revised; 94 rows in the documented window have P_END earlier than INIT_AGREE_DATE and are excluded; missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+      "The extract covers projects active 2020-07-01 through 2025-06-30 and is a current-vintage snapshot; no full-row historical availability ledger exists, so training_label_timing is unverified.",
+      "The 24-month horizon is a fixed policy choice, not a causal estimand; results may differ at 36 or 48 months.",
+      "Some agreements fund multiple projects or are amendments; dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+      "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects; treat it as a coarse scale variable.",
+      "No publisher publication lag or reporting period was observed for this administrative extract; timing period and lag are null and observations are empty, which is not a zero-day publication claim.",
+      "Data are state-reported to EPA; EPA public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used."
+    ]
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only the three declared CSV splits; no auxiliary evaluation files or fixture answers are shipped.",
+      "probes": [],
+      "rationale": "Rows are scored independently; public eval and private holdout use fixed chronological windows and no holdout labels are used for feature, threshold or split selection."
+    },
+    "feature_evidence": {
+      "add_sub": {
+        "availability": "Additional subsidy indicator; set at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "affectedwaterbodystatus": {
+        "availability": "303(d) or groundwater-list status of the affected waterbody; stated at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "assistance_type": {
+        "availability": "Loan, grant, or loan-and-grant structure; set at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "complianceobjective": {
+        "availability": "Clean Water Act compliance objective; stated at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "county": {
+        "availability": "County location; known at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "epa_tracking_no": {
+        "availability": "Present on every included agreement in the current extract; used only as a stable row identifier, not as a model feature.",
+        "source": "https://www.arcgis.com/home/item.html?id=f67f6b72065b452f891f88934dc5cfd9",
+        "status": "assumed"
+      },
+      "hardship": {
+        "availability": "State-defined hardship or disadvantaged-community indicator; set at signing; state-specific meaning.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "huc12": {
+        "availability": "HUC12 subwatershed; known at signing; sparse.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "init_agree_amt": {
+        "availability": "Initial assistance amount set at signing; current snapshot only.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "init_agree_date": {
+        "availability": "Initial Agreement Date is the agreement-time decision instant and cohort key; the current snapshot does not prove historical operational availability.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "interest_rate": {
+        "availability": "Annual interest rate; set at signing; missing for grants or unreported.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "non_srf_cofunding": {
+        "availability": "Sum of state, local and federal non-SRF co-funding when all three components are reported; null if any component is missing; set at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "npdes_permitnumber": {
+        "availability": "Most relevant NPDES permit number; known at signing; sparse.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "p_need_cat": {
+        "availability": "Stated in the agreement at signing; free text with category and amount; current snapshot only.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "proj_pop": {
+        "availability": "Estimated at signing; coarse and sometimes implausible; current snapshot only.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "protect_wateruse": {
+        "availability": "Designated surface-water uses protected; stated at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "region_name": {
+        "availability": "EPA region; fixed at signing; current snapshot only.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "repayment_period": {
+        "availability": "Repayment period in years; set at signing; missing for grants or unreported.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "restore_wateruse": {
+        "availability": "Designated surface-water uses restored; stated at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "state_name": {
+        "availability": "State where the project is located; set at signing; current snapshot only.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      },
+      "total_proj_gpr": {
+        "availability": "Green Project Reserve amount; set at signing.",
+        "source": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "The ArcGIS layer includes only projects with usable latitude and longitude; projects without coordinates are absent, so this is a location-available subset, not the full CWSRF assistance-agreement report.",
+      "P_END is state-reported and may be missing, planned or revised; 94 rows in the documented window have P_END earlier than INIT_AGREE_DATE and are excluded; missing or future P_END is labelled 0, which can misclassify completed-but-unreported projects.",
+      "The extract covers projects active 2020-07-01 through 2025-06-30 and is a current-vintage snapshot; no full-row historical availability ledger exists, so training_label_timing is unverified.",
+      "The 24-month horizon is a fixed policy choice, not a causal estimand; results may differ at 36 or 48 months.",
+      "Some agreements fund multiple projects or are amendments; dedupe and linked-agreement exclusions reduce but may not eliminate repeated-project dependence.",
+      "PROJ_POP is an estimate and can be implausibly large for habitat/nonpoint projects; treat it as a coarse scale variable.",
+      "No publisher publication lag or reporting period was observed for this administrative extract; timing period and lag are null and observations are empty, which is not a zero-day publication claim.",
+      "Data are state-reported to EPA; EPA public-domain designation is relied on for the EPA-published compilation, and only factual tabular fields are used."
+    ],
+    "selection": {
+      "evidence": "All model features are agreement-time fields documented as set at signing; INIT_AGREE_DATE defines the decision time and the fixed 24-month outcome horizon. No holdout rows were used to select features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "The ArcGIS item states the extract covers projects active 2020-07-01 through 2025-06-30 and the layer is a current snapshot downloaded for this build; no historical vintages are available to prove field availability at each 2021-2023 signing date.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "init_agree_date",
+  "external_threshold": {
+    "source": "Fixed 24-calendar-month policy horizon from the frozen task; not learned from scores or holdout",
+    "unit": "months",
+    "value": 24
+  },
+  "features": [
+    "init_agree_amt",
+    "p_need_cat",
+    "proj_pop",
+    "state_name",
+    "region_name",
+    "assistance_type",
+    "interest_rate",
+    "repayment_period",
+    "hardship",
+    "add_sub",
+    "total_proj_gpr",
+    "complianceobjective",
+    "affectedwaterbodystatus",
+    "protect_wateruse",
+    "restore_wateruse",
+    "npdes_permitnumber",
+    "county",
+    "huc12",
+    "non_srf_cofunding"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "epa_tracking_no",
+    "init_agree_date",
+    "county",
+    "huc12",
+    "interest_rate",
+    "npdes_permitnumber",
+    "p_need_cat",
+    "protect_wateruse"
+  ],
+  "id_columns": [
+    "epa_tracking_no"
+  ],
+  "label_source_columns": [
+    "INIT_AGREE_DATE",
+    "P_END"
+  ],
+  "measurements": [
+    {
+      "column": "init_agree_amt",
+      "frame": "Initial assistance agreement amount as published in the feature service",
+      "unit": "US dollars"
+    },
+    {
+      "column": "proj_pop",
+      "frame": "Estimated population served",
+      "unit": "persons"
+    },
+    {
+      "column": "interest_rate",
+      "frame": "Annual interest rate on the assistance agreement",
+      "unit": "percent per year"
+    },
+    {
+      "column": "repayment_period",
+      "frame": "Assistance repayment term",
+      "unit": "years"
+    },
+    {
+      "column": "total_proj_gpr",
+      "frame": "Green Project Reserve amount",
+      "unit": "US dollars"
+    },
+    {
+      "column": "non_srf_cofunding",
+      "frame": "Sum of state, local and federal non-SRF co-funding when all three components are reported",
+      "unit": "US dollars"
+    }
+  ],
+  "name": "cwsrf-project-completion-24m",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "P_END",
+    "P_START"
+  ],
+  "selection": {
+    "evidence": "All model features are agreement-time fields documented as set at signing; INIT_AGREE_DATE defines the decision time and the fixed 24-month outcome horizon. No holdout rows were used to select features, thresholds or splits.",
+    "kind": "prediction_time"
+  },
+  "split_windows": {
+    "eval": {
+      "end": "2022-07-01T00:00:00.000",
+      "start": "2021-07-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-07-01T00:00:00.000",
+      "start": "2022-07-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2021-07-01T00:00:00.000",
+      "start": "2020-07-01T00:00:00.000"
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "completed_24m",
+  "task": {
+    "features": [
+      {
+        "availability": "Known at signing; this is the decision timestamp. Shipped as the time column, not as a model feature.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Initial agreement date; defines the decision instant, cohort key and start of the 24-month outcome window.",
+        "name": "init_agree_date"
+      },
+      {
+        "availability": "Set at signing; missing values remain empty.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Initial assistance amount in dollars.",
+        "name": "init_agree_amt"
+      },
+      {
+        "availability": "Stated in the agreement at signing; long and sparse; missing values remain empty.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Project needs category and associated dollar amount as published free text.",
+        "name": "p_need_cat"
+      },
+      {
+        "availability": "Estimated at signing; can be coarse or implausible for nonpoint/habitat projects; missing values remain empty.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Estimated population served by the project.",
+        "name": "proj_pop"
+      },
+      {
+        "availability": "Fixed at signing; also used as an identity reference.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "State SRF program and state where the project is located.",
+        "name": "state_name"
+      },
+      {
+        "availability": "Fixed at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "EPA region.",
+        "name": "region_name"
+      },
+      {
+        "availability": "Set at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Loan, grant, or loan-and-grant structure.",
+        "name": "assistance_type"
+      },
+      {
+        "availability": "Set at signing; missing for grants or unreported.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Annual interest rate charged for the assistance agreement.",
+        "name": "interest_rate"
+      },
+      {
+        "availability": "Set at signing; missing for grants or unreported.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Repayment period in years.",
+        "name": "repayment_period"
+      },
+      {
+        "availability": "Determined at signing; state-specific meaning.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Whether the borrower is a state-defined hardship or disadvantaged community.",
+        "name": "hardship"
+      },
+      {
+        "availability": "Set at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Whether the agreement includes additional subsidy such as principal forgiveness, grant or negative interest.",
+        "name": "add_sub"
+      },
+      {
+        "availability": "Set at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Green Project Reserve amount in the agreement.",
+        "name": "total_proj_gpr"
+      },
+      {
+        "availability": "Stated at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Clean Water Act compliance objective: maintain compliance, achieve compliance, or not applicable.",
+        "name": "complianceobjective"
+      },
+      {
+        "availability": "Stated at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "303(d)-listed or state groundwater-list designation of the affected waterbody.",
+        "name": "affectedwaterbodystatus"
+      },
+      {
+        "availability": "Stated at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Designated surface-water uses the project protects.",
+        "name": "protect_wateruse"
+      },
+      {
+        "availability": "Stated at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Designated surface-water uses the project restores.",
+        "name": "restore_wateruse"
+      },
+      {
+        "availability": "Known at signing; sparse.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "Most relevant NPDES discharge permit number applicable to the project.",
+        "name": "npdes_permitnumber"
+      },
+      {
+        "availability": "Known at signing.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "County where the project is located.",
+        "name": "county"
+      },
+      {
+        "availability": "Known at signing; sparse.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "HUC12 subwatershed where the project is located.",
+        "name": "huc12"
+      },
+      {
+        "availability": "Known at signing; null when any component is missing, so missing is not treated as zero.",
+        "evidence_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+        "meaning": "State, local and federal non-SRF co-funding amounts, summed only when all three components are reported.",
+        "name": "non_srf_cofunding"
+      }
+    ],
+    "population": "CWSRF project rows in EPA's public-portal ArcGIS map layer, which includes only projects with usable latitude and longitude, with INIT_AGREE_DATE from 2020-07-01 through 2023-06-30; ASSISTANCE_TYPE in {Loan, Grant, Loan and Grant}; CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No; non-null STATE_NAME; INIT_AGREE_AMT greater than zero; non-null P_NEED_CAT; exclude rows whose P_END is earlier than INIT_AGREE_DATE; deduplicate to one row per EPA_TRACKING_NO, keeping the lowest OBJECTID.",
+    "prediction_time": "Initial Agreement Date (INIT_AGREE_DATE), at loan signing and before the project start notice to proceed; all model features are agreement-time fields.",
+    "question": "Will a CWSRF-funded clean-water infrastructure project reach project completion within 24 months of its initial assistance agreement?",
+    "simple_references": "Majority-class rate (about 50%); state fixed effects; FY cohort fixed effects; log initial agreement amount; population-served bucket. Persistence is not applicable because each agreement appears once; calendar/identity controls are state and FY cohort.",
+    "usefulness": "The target is not a stored field: it compares the state-reported completion date with the agreement date under a fixed 24-month rule. Agreement-time attributes describe project type, scale, financing terms, subsidy and environmental driver, so a model can triage delivery risk at loan closing. State and cohort baselines are non-trivial because completion rates and reporting practices vary. This is retrospective research on a current-vintage extract, not a historical forecasting claim."
+  },
+  "time_column": "init_agree_date",
+  "timing": {
+    "features": {
+      "lag_days": null,
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "INIT_AGREE_DATE is the initial date of the assistance agreement per the EPA CWSRF data dictionary.",
+      "days_after_period_end": null,
+      "kind": "event_time",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "INIT_AGREE_DATE",
+        "ASSISTANCE_TYPE",
+        "CONDUIT_FINANCE",
+        "PROGRAMMATIC_FINANCE",
+        "IS_LINKED",
+        "STATE_NAME",
+        "INIT_AGREE_AMT",
+        "P_NEED_CAT",
+        "P_END"
+      ],
+      "latest_period_used": null,
+      "rule": "Include rows with INIT_AGREE_DATE in the half-open interval from 2020-07-01 through 2023-07-01; ASSISTANCE_TYPE in Loan, Grant, Loan and Grant; CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No; non-null STATE_NAME and P_NEED_CAT; INIT_AGREE_AMT greater than zero; exclude rows whose P_END is earlier than INIT_AGREE_DATE; deduplicate by EPA_TRACKING_NO keeping the lowest OBJECTID. The label conditions on P_END only after selection: 1 when P_END is non-null and within 24 calendar months of INIT_AGREE_DATE, otherwise 0."
+    }
+  },
+  "vintage": {
+    "evidence": "The ArcGIS item states the extract covers projects active 2020-07-01 through 2025-06-30 and the layer is a current snapshot downloaded for this build; no historical vintages are available to prove field availability at each 2021-2023 signing date.",
+    "kind": "current_snapshot"
+  },
+  "unit_validation": {
+    "checks": 1,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "41e8b9135bec8538e75ceabacea1a9a8a5e4746e637cd66b30d197fe64323df4"
+  },
+  "expected_duplicate_ids": 0,
+  "positive_events": {
+    "train": {
+      "positives": 443,
+      "distinct_events": 195
+    },
+    "eval": {
+      "positives": 426,
+      "distinct_events": 178
+    },
+    "holdout": {
+      "positives": 432,
+      "distinct_events": 163
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "1035f78c3715938b8572ea858cc053cdb803abdfdaa2f428862de642173018eb",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "36254fff40ed34f74f76ac841f24bc181f5645e3abfe8164d21b7d4ccf4f810c",
+    "all_results_sha256": "cec74066b48cf9ed85d4feb28f4504bca55488638753d3b32d5d8b9da14da588",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "8c3d83172d25a932ac5aaf5cf0f870f6df2098f11f1a7f62de8b0c3e39939883",
+        "bytes": 245685
+      },
+      "results-0001.jsonl": {
+        "sha256": "52b17a08ed9d7679e119cc0ee5afcaecd5635e335d68b3e51abc9438bf36a869",
+        "bytes": 161874
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [
+      {
+        "name": "lookup:huc12+init_agree_amt",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "943da5a157120bd821e99c307806f182f6a8449458c541cda9247da860fe184d",
+        "rows": 913,
+        "covered": 22,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5254311632973749
+      },
+      {
+        "name": "lookup:huc12+p_need_cat",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "7292a8a994052432fe734142f72d417fa3a961da0f1710196640b1499d4305a2",
+        "rows": 913,
+        "covered": 19,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.521924497016321
+      },
+      {
+        "name": "lookup:init_agree_amt+proj_pop",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "2d1aa8de493eb61d099d433d90f5032cf2ac428b00cb7498700609faa91571b9",
+        "rows": 913,
+        "covered": 79,
+        "errors": null,
+        "auc_covered": 1.0,
+        "auc_full": 0.5897200451166961
+      },
+      {
+        "name": "lookup:p_need_cat+proj_pop",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "2d1aa8de493eb61d099d433d90f5032cf2ac428b00cb7498700609faa91571b9",
+        "rows": 913,
+        "covered": 79,
+        "errors": null,
+        "auc_covered": 1.0,
+        "auc_full": 0.5897200451166961
+      },
+      {
+        "name": "lookup_unanimous:affectedwaterbodystatus+total_proj_gpr",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "5c7e643e9715d2d4053c9029ce7888732de6583f7d3e0a420c3c6a195e0fb008",
+        "rows": 913,
+        "covered": 75,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5877028082251208
+      },
+      {
+        "name": "lookup_unanimous:assistance_type+repayment_period",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "b4c063f4e708b060a2070cca0b0f1f2584ed14ec1b863e6c2bd7ec27551d0ac5",
+        "rows": 913,
+        "covered": 2,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5021979928854441
+      },
+      {
+        "name": "lookup_unanimous:complianceobjective+total_proj_gpr",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "b5f6d26f8e1605c95443129ec664d9dc28e9c54b4c7b5153887a3566eafea04c",
+        "rows": 913,
+        "covered": 71,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5830176128640425
+      },
+      {
+        "name": "lookup_unanimous:county+init_agree_amt",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "4abd518bc7ae94502b2dfffd460626f58c15718da372bcc9f65df65839de4b2c",
+        "rows": 913,
+        "covered": 4,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5045405905659832
+      },
+      {
+        "name": "lookup_unanimous:hardship+non_srf_cofunding",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "abf396d522ac41e67370a3a2243a75cfcf67318def01963a9bcf99a9a1d979e9",
+        "rows": 913,
+        "covered": 4,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5043911656110517
+      },
+      {
+        "name": "lookup_unanimous:init_agree_amt+state_name",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "1a7490bc01ac1a099b7417e638881edbd8151c48a2d8a86268af52b7f1ee55ea",
+        "rows": 913,
+        "covered": 83,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5954222942032757
+      },
+      {
+        "name": "lookup_unanimous:non_srf_cofunding+region_name",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "05e144205221e1f6ff1326c88e55e5a025e6d26f409e64817e78542083f56783",
+        "rows": 913,
+        "covered": 4,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5045405905659832
+      },
+      {
+        "name": "lookup_unanimous:npdes_permitnumber+protect_wateruse",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "78390060953146ee64e0a3357f3a585b780656c958e7ceb4b53f488d6cf4a3d3",
+        "rows": 948,
+        "covered": 3,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5032793209876543
+      },
+      {
+        "name": "lookup_unanimous:npdes_permitnumber+repayment_period",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "b73cf33db3e003df4cddce953f589efb13a5203b925424a0caa53f3705ea6147",
+        "rows": 948,
+        "covered": 33,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5323401162790697
+      },
+      {
+        "name": "lookup_unanimous:repayment_period",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "b4c063f4e708b060a2070cca0b0f1f2584ed14ec1b863e6c2bd7ec27551d0ac5",
+        "rows": 913,
+        "covered": 2,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5021979928854441
+      },
+      {
+        "name": "lookup_unanimous:total_proj_gpr",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "a10de2715f7cb4dca06ae7557e8f39cc72926a72d1a940c0092520b9c3100fb8",
+        "rows": 913,
+        "covered": 76,
+        "errors": 0,
+        "auc_covered": 1.0,
+        "auc_full": 0.5888741070653903
+      },
+      {
+        "name": "lookup_unanimous:non_srf_cofunding+total_proj_gpr",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "3834199e7d5567ed8c3b90f574b7d1884921aedab2fe6302390e345adc97ec04",
+        "rows": 913,
+        "covered": 79,
+        "errors": 1,
+        "auc_covered": 0.993421052631579,
+        "auc_full": 0.589392274247814
+      },
+      {
+        "name": "lookup_unanimous:init_agree_amt+npdes_permitnumber",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "1ce2e2b3efc0bf56b9a0c31124de3a9f7f5dd4d5477f274d86a06d601068640a",
+        "rows": 948,
+        "covered": 55,
+        "errors": 1,
+        "auc_covered": 0.99,
+        "auc_full": 0.5598509725811083
+      },
+      {
+        "name": "lookup_unanimous:proj_pop+region_name",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "d93128e2faa63f4a985da5e491fea5119f9d5b8244abe9a286458034b39d8eab",
+        "rows": 948,
+        "covered": 110,
+        "errors": 1,
+        "auc_covered": 0.9864864864864865,
+        "auc_full": 0.612510766580534
+      },
+      {
+        "name": "lookup_unanimous:interest_rate+proj_pop",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "02a1e2dd1997f89c13f4df245ab04ab9503b8bba9a296950f8549adfce8406dc",
+        "rows": 948,
+        "covered": 101,
+        "errors": 2,
+        "auc_covered": 0.9861111111111112,
+        "auc_full": 0.6022511125466552
+      },
+      {
+        "name": "lookup_unanimous:proj_pop+state_name",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "c3d31cfaeb9f93a232a11a64a6a9c8582573db8cdf61ff0f4a3746015021d366",
+        "rows": 948,
+        "covered": 107,
+        "errors": 1,
+        "auc_covered": 0.9857142857142858,
+        "auc_full": 0.6098191214470284
+      },
+      {
+        "name": "lookup_unanimous:affectedwaterbodystatus+restore_wateruse",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "a315d2077db3a565412c78ce1db0d96a44b1984007584c17f91f910615fdb44f",
+        "rows": 948,
+        "covered": 59,
+        "errors": 2,
+        "auc_covered": 0.9824561403508771,
+        "auc_full": 0.5630338429514786
+      },
+      {
+        "name": "lookup_unanimous:complianceobjective+init_agree_amt",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "830145e13372fae803732bdd0904d144090d2aa75d2fa706eff601a1ce4f6763",
+        "rows": 948,
+        "covered": 52,
+        "errors": 2,
+        "auc_covered": 0.9767441860465116,
+        "auc_full": 0.5530321382428941
+      },
+      {
+        "name": "lookup_unanimous:npdes_permitnumber+proj_pop",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "9754697b8e55b2154e18ea69d1904488f4181640c6017abaf045cdcfe259a802",
+        "rows": 913,
+        "covered": 104,
+        "errors": 2,
+        "auc_covered": 0.9711751662971175,
+        "auc_full": 0.6103334586574891
+      },
+      {
+        "name": "lookup_unanimous:npdes_permitnumber+total_proj_gpr",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "64573ac9069f5e056cab150d5ce36f8c4a6b06b664a8456d14eea2c146aa4b42",
+        "rows": 948,
+        "covered": 90,
+        "errors": 3,
+        "auc_covered": 0.97,
+        "auc_full": 0.5854687051392478
+      },
+      {
+        "name": "lookup_unanimous:county+proj_pop",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "eae21d75127e28a822c3f797a601d739c9dd4b621b918404c161a86753d056e1",
+        "rows": 948,
+        "covered": 16,
+        "errors": 1,
+        "auc_covered": 0.9666666666666667,
+        "auc_full": 0.513722904105656
+      },
+      {
+        "name": "lookup_unanimous:proj_pop+state_name",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "baa075b57065757bc670ae49b325b8481f018cd4cb6e06c39ff7a5d99ec78c43",
+        "rows": 913,
+        "covered": 109,
+        "errors": 3,
+        "auc_covered": 0.9666329625884732,
+        "auc_full": 0.6133556988749747
+      },
+      {
+        "name": "lookup_unanimous:affectedwaterbodystatus+huc12",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "30b6a81aae2337f76a326bb1bcfd6eab65eb268ab1a13c4fb5b3d7f4813d2c15",
+        "rows": 913,
+        "covered": 24,
+        "errors": 1,
+        "auc_covered": 0.9642857142857143,
+        "auc_full": 0.5237441073545999
+      },
+      {
+        "name": "lookup_unanimous:complianceobjective+huc12",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "dc16b2d18afc7bedaeae9d267b95c776b15f4a269d800d58f20581908e2e12f7",
+        "rows": 948,
+        "covered": 16,
+        "errors": 1,
+        "auc_covered": 0.9642857142857143,
+        "auc_full": 0.5138844028136664
+      },
+      {
+        "name": "lookup_unanimous:region_name+restore_wateruse",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "bc97a3c0a553f3167d1de72d321da2cc62f1a730bdfd6b1bb2e2aa597a15136f",
+        "rows": 948,
+        "covered": 16,
+        "errors": 1,
+        "auc_covered": 0.9642857142857143,
+        "auc_full": 0.5157685544071203
+      },
+      {
+        "name": "lookup_unanimous:restore_wateruse",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "bc97a3c0a553f3167d1de72d321da2cc62f1a730bdfd6b1bb2e2aa597a15136f",
+        "rows": 948,
+        "covered": 16,
+        "errors": 1,
+        "auc_covered": 0.9642857142857143,
+        "auc_full": 0.5157685544071203
+      },
+      {
+        "name": "lookup_unanimous:non_srf_cofunding+state_name",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "ceb0f17272fccf2d43a75018a44142f2788788a395e6f89670adb23431a3cd11",
+        "rows": 948,
+        "covered": 64,
+        "errors": 2,
+        "auc_covered": 0.9615384615384616,
+        "auc_full": 0.5602390180878553
+      },
+      {
+        "name": "lookup_unanimous:interest_rate+proj_pop",
+        "kind": "supervised",
+        "split": "eval",
+        "sha256": "d793945ddd00e185a5f7317e92209c68a2e563073293ded7656d664205bcc371",
+        "rows": 913,
+        "covered": 101,
+        "errors": 3,
+        "auc_covered": 0.9614890885750963,
+        "auc_full": 0.6055373996201714
+      },
+      {
+        "name": "lookup_unanimous:assistance_type+restore_wateruse",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "414a4ef1ca982b43c9cb7b80855dd4c157b98eec74d390db70a11c895e7eeb26",
+        "rows": 948,
+        "covered": 13,
+        "errors": 1,
+        "auc_covered": 0.9583333333333334,
+        "auc_full": 0.5125183929084123
+      },
+      {
+        "name": "lookup_unanimous:affectedwaterbodystatus+proj_pop",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "a45120cd4f8a9248e01dc9b57d58b3481ffc63bc23fcc08f4ca4b0f08adc6278",
+        "rows": 948,
+        "covered": 106,
+        "errors": 5,
+        "auc_covered": 0.957347972972973,
+        "auc_full": 0.6006002368647717
+      },
+      {
+        "name": "lookup_unanimous:proj_pop+repayment_period",
+        "kind": "supervised",
+        "split": "holdout",
+        "sha256": "9abc3b9a0d337d537ddd58bc34aab1fe190c9862f7f2a4648a38b4acd0ec4f73",
+        "rows": 948,
+        "covered": 110,
+        "errors": 5,
+        "auc_covered": 0.9514285714285714,
+        "auc_full": 0.60458387166236
+      }
+    ],
+    "flag_count": 35,
+    "attempted": {
+      "statistical": 890,
+      "supervised": 924
+    },
+    "constant_or_uncovered": {
+      "statistical": 30,
+      "supervised": 201
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

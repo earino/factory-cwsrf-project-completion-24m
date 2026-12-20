@@ -1,0 +1,149 @@
+{
+  "checks": [
+    {
+      "check": "ArcGIS pages returned without an error object",
+      "observed": "page_count 2; page_sizes [2000, 1516]",
+      "expected": "at least one features list and no error object",
+      "passed": true
+    },
+    {
+      "check": "Required source field names are present in the query response",
+      "observed": "observed_headers ['ADD_SUB', 'AFFECTEDWATERBODYSTATUS', 'ASSISTANCE_TYPE', 'COMPLIANCEOBJECTIVE', 'CONDUIT_FINANCE', 'COUNTY', 'EPA_TRACKING_NO', 'FEDERALAMT', 'HARDSHIP', 'HUC12', 'INIT_AGREE_AMT', 'INIT_AGREE_DATE', 'INTEREST_RATE', 'IS_LINKED', 'LOCALAMT', 'NPDES_PERMITNUMBER', 'OBJECTID', 'PROGRAMMATIC_FINANCE', 'PROJ_POP', 'PROTECT_WATERUSE', 'P_END', 'P_NEED_CAT', 'REGION_NAME', 'REPAYMENT_PERIOD', 'RESTORE_WATERUSE', 'STATEAMT', 'STATE_NAME', 'TOTAL_PROJ_GPR']; missing_names []; selected_source ['https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/CWSRF_Projects_County_and_PR_Centroids/FeatureServer/0/query?where=INIT_AGREE_DATE+%3E%3D+DATE+%272020-07-01%27+AND+INIT_AGREE_DATE+%3C+DATE+%272023-07-01%27&outFields=OBJECTID%2CEPA_TRACKING_NO%2CSTATE_NAME%2CREGION_NAME%2CINIT_AGREE_DATE%2CP_END%2CP_NEED_CAT%2CPROJ_POP%2CINIT_AGREE_AMT%2CASSISTANCE_TYPE%2CINTEREST_RATE%2CREPAYMENT_PERIOD%2CHARDSHIP%2CADD_SUB%2CTOTAL_PROJ_GPR%2CCOMPLIANCEOBJECTIVE%2CAFFECTEDWATERBODYSTATUS%2CPROTECT_WATERUSE%2CRESTORE_WATERUSE%2CNPDES_PERMITNUMBER%2CCOUNTY%2CHUC12%2CCONDUIT_FINANCE%2CPROGRAMMATIC_FINANCE%2CIS_LINKED%2CSTATEAMT%2CLOCALAMT%2CFEDERALAMT&returnGeometry=false&f=json&orderByFields=OBJECTID&resultRecordCount=2000&resultOffset=0']",
+      "expected": "all requested fields present: ['OBJECTID', 'EPA_TRACKING_NO', 'STATE_NAME', 'REGION_NAME', 'INIT_AGREE_DATE', 'P_END', 'P_NEED_CAT', 'PROJ_POP', 'INIT_AGREE_AMT', 'ASSISTANCE_TYPE', 'INTEREST_RATE', 'REPAYMENT_PERIOD', 'HARDSHIP', 'ADD_SUB', 'TOTAL_PROJ_GPR', 'COMPLIANCEOBJECTIVE', 'AFFECTEDWATERBODYSTATUS', 'PROTECT_WATERUSE', 'RESTORE_WATERUSE', 'NPDES_PERMITNUMBER', 'COUNTY', 'HUC12', 'CONDUIT_FINANCE', 'PROGRAMMATIC_FINANCE', 'IS_LINKED', 'STATEAMT', 'LOCALAMT', 'FEDERALAMT']",
+      "passed": true
+    },
+    {
+      "check": "Documented example agreements parse to the expected values",
+      "observed": "CW-TX-1325163 present True; CW-OH-1329123 present True",
+      "expected": "both example rows present; INIT_AGREE_DATE 2022-03-09 and 2022-03-10; TX amount 12707000 and need category Centralized Wastewater Treatment - Secondary Treatment; OH P_END 2023-11-30",
+      "passed": true
+    },
+    {
+      "check": "INIT_AGREE_DATE parses to a date for every returned row",
+      "observed": "parsed 3516 of 3516",
+      "expected": "all returned rows have a parseable INIT_AGREE_DATE",
+      "passed": true
+    },
+    {
+      "check": "Non-null P_END values parse to dates",
+      "observed": "non_null 2323; parsed 2323",
+      "expected": "every non-null P_END parses to a date; null is allowed",
+      "passed": true
+    },
+    {
+      "check": "Rows outside the frozen INIT_AGREE_DATE window are excluded",
+      "observed": "excluded 0",
+      "expected": "frozen window is 2020-07-01 through 2023-06-30; excluded rows recorded",
+      "passed": true
+    },
+    {
+      "check": "Rows with other assistance types are excluded",
+      "observed": "excluded 200",
+      "expected": "frozen population allows Loan, Grant, Loan and Grant; other codes recorded and excluded",
+      "passed": true
+    },
+    {
+      "check": "Conduit, programmatic and linked agreements are excluded",
+      "observed": "excluded 405",
+      "expected": "frozen population requires CONDUIT_FINANCE, PROGRAMMATIC_FINANCE and IS_LINKED each No",
+      "passed": true
+    },
+    {
+      "check": "Rows with missing state are excluded",
+      "observed": "excluded 0",
+      "expected": "non-null STATE_NAME required by the frozen population",
+      "passed": true
+    },
+    {
+      "check": "Rows with missing project need category are excluded",
+      "observed": "excluded 0",
+      "expected": "non-null P_NEED_CAT required by the frozen population",
+      "passed": true
+    },
+    {
+      "check": "Rows with non-positive initial agreement amounts are excluded",
+      "observed": "excluded 0",
+      "expected": "INIT_AGREE_AMT greater than zero required by the frozen population",
+      "passed": true
+    },
+    {
+      "check": "Rows with P_END earlier than INIT_AGREE_DATE are excluded",
+      "observed": "excluded 68",
+      "expected": "inconsistent completion dates are excluded by the frozen population; count recorded",
+      "passed": true
+    },
+    {
+      "check": "Agreement IDs are deduplicated keeping the lowest OBJECTID",
+      "observed": "before 2843; after 2843; removed 0",
+      "expected": "one row per EPA_TRACKING_NO; lowest OBJECTID retained",
+      "passed": true
+    },
+    {
+      "check": "Each fixed chronological split is nonempty",
+      "observed": "split_counts {'train': 982, 'eval': 913, 'holdout': 948}",
+      "expected": "train, eval and holdout each contain rows",
+      "passed": true
+    },
+    {
+      "check": "Split dates fall inside the fixed half-open windows",
+      "observed": "window_ok True",
+      "expected": "train 2020-07-01 to 2021-07-01; eval 2021-07-01 to 2022-07-01; holdout 2022-07-01 to 2023-07-01",
+      "passed": true
+    },
+    {
+      "check": "Target values are binary",
+      "observed": "values [0, 1]",
+      "expected": "subset of 0 and 1",
+      "passed": true
+    },
+    {
+      "check": "Labels follow the 24-calendar-month completion rule",
+      "observed": "label_rule_ok True",
+      "expected": "label 1 only when P_END is present between INIT_AGREE_DATE and its 24-month cutoff; label 0 when missing or later",
+      "passed": true
+    },
+    {
+      "check": "Missing or post-horizon P_END maps to label 0",
+      "observed": "rows 1542; all_zero True",
+      "expected": "missing P_END and P_END later than the 24-month cutoff are negative",
+      "passed": true
+    },
+    {
+      "check": "Stable agreement IDs are unique across all splits",
+      "observed": "duplicates 0",
+      "expected": "zero duplicate EPA_TRACKING_NO values",
+      "passed": true
+    },
+    {
+      "check": "Every declared feature has at least one non-null value",
+      "observed": "coverage {'init_agree_amt': 2843, 'p_need_cat': 2843, 'proj_pop': 2843, 'state_name': 2843, 'region_name': 2843, 'assistance_type': 2843, 'interest_rate': 2735, 'repayment_period': 2735, 'hardship': 2842, 'add_sub': 2842, 'total_proj_gpr': 2843, 'complianceobjective': 2833, 'affectedwaterbodystatus': 2823, 'protect_wateruse': 1309, 'restore_wateruse': 635, 'npdes_permitnumber': 1852, 'county': 2397, 'huc12': 2772, 'non_srf_cofunding': 2843}",
+      "expected": "each feature count greater than zero; missing values remain empty and are not filled with zero",
+      "passed": true
+    },
+    {
+      "check": "Both target classes are present",
+      "observed": "positives 1301; rows 2843",
+      "expected": "zero less than positives less than rows",
+      "passed": true
+    },
+    {
+      "check": "Outcome horizon uses calendar-month arithmetic on day-resolution UTC dates",
+      "observed": "sample_2020_02_29_cutoff 2022-02-28",
+      "expected": "24 calendar months after INIT_AGREE_DATE; leap day clamps to 2022-02-28; not 730 days",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "All three split files use the identical declared columns",
+      "observed": "headers {'train': ['epa_tracking_no', 'init_agree_date', 'completed_24m', 'init_agree_amt', 'p_need_cat', 'proj_pop', 'state_name', 'region_name', 'assistance_type', 'interest_rate', 'repayment_period', 'hardship', 'add_sub', 'total_proj_gpr', 'complianceobjective', 'affectedwaterbodystatus', 'protect_wateruse', 'restore_wateruse', 'npdes_permitnumber', 'county', 'huc12', 'non_srf_cofunding'], 'eval': ['epa_tracking_no', 'init_agree_date', 'completed_24m', 'init_agree_amt', 'p_need_cat', 'proj_pop', 'state_name', 'region_name', 'assistance_type', 'interest_rate', 'repayment_period', 'hardship', 'add_sub', 'total_proj_gpr', 'complianceobjective', 'affectedwaterbodystatus', 'protect_wateruse', 'restore_wateruse', 'npdes_permitnumber', 'county', 'huc12', 'non_srf_cofunding'], 'holdout': ['epa_tracking_no', 'init_agree_date', 'completed_24m', 'init_agree_amt', 'p_need_cat', 'proj_pop', 'state_name', 'region_name', 'assistance_type', 'interest_rate', 'repayment_period', 'hardship', 'add_sub', 'total_proj_gpr', 'complianceobjective', 'affectedwaterbodystatus', 'protect_wateruse', 'restore_wateruse', 'npdes_permitnumber', 'county', 'huc12', 'non_srf_cofunding']}",
+      "expected": "exact columns ['epa_tracking_no', 'init_agree_date', 'completed_24m', 'init_agree_amt', 'p_need_cat', 'proj_pop', 'state_name', 'region_name', 'assistance_type', 'interest_rate', 'repayment_period', 'hardship', 'add_sub', 'total_proj_gpr', 'complianceobjective', 'affectedwaterbodystatus', 'protect_wateruse', 'restore_wateruse', 'npdes_permitnumber', 'county', 'huc12', 'non_srf_cofunding']",
+      "passed": true
+    },
+    {
+      "check": "Constructed rows are assigned to exactly one split",
+      "observed": "assigned 2843; rows 2843",
+      "expected": "every row belongs to one of the three fixed windows",
+      "passed": true
+    }
+  ]
+}

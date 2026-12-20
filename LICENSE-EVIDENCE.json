@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "terms_url": "https://edg.epa.gov/EPA_Data_License.htm",
+  "terms_sha256": "deff40a15da6593a56f4c3bf4a975b1430c809635d382da95cb9dbd3da4ef052",
+  "terms_origin": "live fetch",
+  "documentation_url": "https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/owsrf_public/clean-water-data-dictionary-page",
+  "documentation_sha256": "3dd9b18182189f14e8966959a78e6455e748cdf216bffac5d104b66980a68092",
+  "documentation_captured": true,
+  "quoted_excerpt": "Unless otherwise specified, all data produced by the U.S EPA is by default in the public domain and is not subject to domestic copyright protection under 17 U.S.C. \u00a7 105.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}
